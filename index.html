@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoppeklokke</title>
+</head>
+<body>
+    <h1>Min Stoppeklokke</h1>
+    <div id="app">0 sekunder</div>
+    <div id="rundetid"></div>
+    <button onclick="startTimer()">Start</button>
+    <button onclick="pauseTimer()">Pause</button>
+    <button onclick="stopAndClearTimer()">Stopp</button>
+
+    <script>
+
+    const app = document.getElementById('app');
+    const rundetid = document.getElementById('rundetid');
+    let seconds = 0;
+    var timer;
+
+    function startTimer(){
+            timer = setInterval(countSeconds, 1000);
+        
+    }
+
+    function countSeconds(){
+        seconds++;
+        app.innerHTML = seconds + " sekunder";
+        
+    }
+
+    function pauseTimer(){
+        clearInterval(timer);
+        timer = null;
+        rundetid.innerHTML += `<li>${seconds} sekunder</li>`;
+    }
+
+    function stopAndClearTimer(){
+        clearInterval(timer);
+        timer = null;
+        seconds = 0;
+        app.innerHTML = "0 sekunder";
+        rundetid.innerHTML = "";
+    }
+
+</script>
+
+    </script>
+</body>
+</html>
